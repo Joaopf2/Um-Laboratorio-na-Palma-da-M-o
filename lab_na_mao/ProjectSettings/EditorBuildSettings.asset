@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Lab_na_Mao.unity
+    path: Assets/_project/Scenes/Lab_na_Mao.unity
     guid: ea4a0881eb75e60dba0d5a36d1723732
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 4cae37d8a4837fc43b539cf84216c380, type: 2}
