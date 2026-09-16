@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: ReferenceImageLibrary
+  m_EditorClassIdentifier: 
+  m_GuidLow: 5528153542829808016
+  m_GuidHigh: 17467568179672922006
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5125794527609413001
+      m_GuidHigh: 13448670953765158274
+    m_SerializedTextureGuid:
+      m_GuidLow: 7851025797506727393
+      m_GuidHigh: 10382460852783995065
+    m_Size: {x: 0.1, y: 0.06666667}
+    m_SpecifySize: 1
+    m_Name: Bateria_
+    m_Texture: {fileID: 2800000, guid: c6d0fde1725d6cf4b9d8961023e91590, type: 3}
+  - m_SerializedGuid:
+      m_GuidLow: 5724741689138002442
+      m_GuidHigh: 11704575118491097477
+    m_SerializedTextureGuid:
+      m_GuidLow: 6846508573184615033
+      m_GuidHigh: 13320240498832029210
+    m_Size: {x: 0.1, y: 0.06666667}
+    m_SpecifySize: 1
+    m_Name: Lampada_
+    m_Texture: {fileID: 2800000, guid: e055e279af455f031ab6a7f72800dbb8, type: 3}
+  - m_SerializedGuid:
+      m_GuidLow: 4980653096058004666
+      m_GuidHigh: 12204852131315757184
+    m_SerializedTextureGuid:
+      m_GuidLow: 16752943417071847690
+      m_GuidHigh: 1544560641819507067
+    m_Size: {x: 0.1, y: 0.06666667}
+    m_SpecifySize: 1
+    m_Name: Resistor_
+    m_Texture: {fileID: 2800000, guid: e4c9490a6946e87e7b79b365b8616f15, type: 3}
+  - m_SerializedGuid:
+      m_GuidLow: 5193668012546319521
+      m_GuidHigh: 15243763803690785448
+    m_SerializedTextureGuid:
+      m_GuidLow: 6565344943445265123
+      m_GuidHigh: 11711463566198288427
+    m_Size: {x: 0.1, y: 0.06666667}
+    m_SpecifySize: 1
+    m_Name: Potenciometro_
+    m_Texture: {fileID: 2800000, guid: fdf64ae3ca705b1c2bb02d3f107a87a2, type: 3}
