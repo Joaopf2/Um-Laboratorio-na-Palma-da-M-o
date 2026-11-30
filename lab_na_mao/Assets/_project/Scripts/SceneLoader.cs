@@ -2,6 +2,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Gerencia o carregamento assíncrono entre cenas com efeito de transição suave (fade-in / fade-out).
+/// </summary>
 public class SceneLoader : MonoBehaviour
 {
     private static SceneLoader _instance;
@@ -20,6 +23,10 @@ public class SceneLoader : MonoBehaviour
         }
         else
         {
+            if (_instance.fadeCanvasGroup == null && fadeCanvasGroup != null)
+            {
+                _instance.fadeCanvasGroup = fadeCanvasGroup;
+            }
             Destroy(gameObject);
         }
     }

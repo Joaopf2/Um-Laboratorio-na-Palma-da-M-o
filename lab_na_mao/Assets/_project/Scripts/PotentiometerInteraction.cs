@@ -1,19 +1,23 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
+/// <summary>
+/// Captura o toque e arraste circular sobre o dial 2D do potenciômetro, convertendo a posição
+/// angular 0 a 360 no sentido horário em valor normalizado 0.0 a 1.0 com proteção anti-salto na costura.
+/// </summary>
 public class PotentiometerInteraction : MonoBehaviour, IPointerDownHandler, IDragHandler
 {
     public event Action<float> OnAngleChanged;
 
-    [Header("Configuração de Ângulo")]
-    [Tooltip("Arco total em graus para ir de 0 a 100%. Padrão industrial: 270°")]
-    public float totalRotationAngle = 270f;
+    [Header("Configurações")]
+    [SerializeField] private bool preventSeamJump = true;
 
     private RectTransform rectTransform;
     private Canvas parentCanvas;
-    private float previousAngle;
-    private float currentValue = 0.5f;
+    private float lastNormalizedValue = 0.5f;
+    private bool isDirectDragging;
 
     private void Awake()
     {
@@ -21,49 +25,118 @@ public class PotentiometerInteraction : MonoBehaviour, IPointerDownHandler, IDra
         parentCanvas = GetComponentInParent<Canvas>();
     }
 
-    /// <summary>
-    /// Sincroniza o valor inicial com o potenciômetro antes do usuário tocar.
-    /// </summary>
-    public void SetCurrentValue(float value)
+    private void OnEnable()
     {
-        currentValue = Mathf.Clamp01(value);
+        isDirectDragging = false;
+    }
+
+    public void SetCurrentValue(float normalizedValue)
+    {
+        lastNormalizedValue = Mathf.Clamp01(normalizedValue);
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        previousAngle = CalculatePointerAngle(eventData.position);
+        if (eventData != null) ProcessScreenPosition(eventData.position);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        float currentTouchAngle = CalculatePointerAngle(eventData.position);
-
-        // Calcula a menor diferença angular entre o quadro anterior e o atual (-180° a +180°)
-        float deltaAngle = Mathf.DeltaAngle(previousAngle, currentTouchAngle);
-
-        // Sentido horário (esquerda -> direita): deltaAngle negativo no plano cartesiano
-        // Invertemos o sinal para somar positivamente ao valor
-        float deltaNormalized = -deltaAngle / totalRotationAngle;
-
-        // Trava estritamente entre 0.0 (0%) e 1.0 (100%)
-        currentValue = Mathf.Clamp01(currentValue + deltaNormalized);
-
-        previousAngle = currentTouchAngle;
-
-        OnAngleChanged?.Invoke(currentValue);
+        if (eventData != null) ProcessScreenPosition(eventData.position);
     }
 
-    private float CalculatePointerAngle(Vector2 screenPosition)
+    private void Update()
     {
-        Camera cam = (parentCanvas != null && parentCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
-            ? parentCanvas.worldCamera
-            : null;
+        if (rectTransform == null) return;
 
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, screenPosition, cam, out Vector2 localPoint))
+        Vector2 screenPos = Vector2.zero;
+        bool pressedThisFrame = false;
+        bool isPressed = false;
+
+        if (Touchscreen.current != null)
         {
-            return Mathf.Atan2(localPoint.y, localPoint.x) * Mathf.Rad2Deg;
+            var touches = Touchscreen.current.touches;
+            for (int i = 0; i < touches.Count; i++)
+            {
+                if (touches[i].press.isPressed)
+                {
+                    screenPos = touches[i].position.ReadValue();
+                    isPressed = true;
+                    pressedThisFrame = touches[i].press.wasPressedThisFrame;
+                    break;
+                }
+            }
         }
 
-        return 0f;
+        if (!isPressed && Pointer.current != null && Pointer.current.press.isPressed)
+        {
+            screenPos = Pointer.current.position.ReadValue();
+            isPressed = true;
+            pressedThisFrame = Pointer.current.press.wasPressedThisFrame;
+        }
+        else if (!isPressed && Mouse.current != null && Mouse.current.leftButton.isPressed)
+        {
+            screenPos = Mouse.current.position.ReadValue();
+            isPressed = true;
+            pressedThisFrame = Mouse.current.leftButton.wasPressedThisFrame;
+        }
+
+        if (!isPressed)
+        {
+            isDirectDragging = false;
+            return;
+        }
+
+        if (pressedThisFrame && RectTransformUtility.RectangleContainsScreenPoint(rectTransform, screenPos, null))
+        {
+            isDirectDragging = true;
+        }
+
+        if (isDirectDragging)
+        {
+            ProcessScreenPosition(screenPos);
+        }
+    }
+
+    private void ProcessScreenPosition(Vector2 screenPosition)
+    {
+        if (rectTransform == null) return;
+
+        Camera cam = null;
+        if (parentCanvas != null && parentCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            cam = parentCanvas.worldCamera != null ? parentCanvas.worldCamera : Camera.main;
+        }
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, screenPosition, cam, out Vector2 localPoint))
+            return;
+
+        if (localPoint.sqrMagnitude < 50f)
+            return;
+
+        // Converte coordenadas locais em ângulo horário (0° no topo +Y, crescendo no sentido horário)
+        float angle = Mathf.Atan2(localPoint.x, localPoint.y) * Mathf.Rad2Deg;
+        if (angle < 0f)
+        {
+            angle += 360f;
+        }
+
+        float normalized = Mathf.Clamp01(angle / 360f);
+
+        // Trava nos extremos (0% ou 100%) ao cruzar a linha superior de transição 0°/360°
+        if (preventSeamJump)
+        {
+            if (lastNormalizedValue < 0.2f && normalized > 0.8f)
+            {
+                normalized = 0f;
+            }
+            else if (lastNormalizedValue > 0.8f && normalized < 0.2f)
+            {
+                normalized = 1f;
+            }
+        }
+
+        lastNormalizedValue = normalized;
+        OnAngleChanged?.Invoke(normalized);
     }
 }

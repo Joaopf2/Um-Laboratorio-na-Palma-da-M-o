@@ -1,0 +1,5 @@
+/home/joao/Um-Laboratorio-na-Palma-da-M-o/lab_na_mao/.utmp/RelWithDebInfo/6y52232z/arm64-v8a/CMakeFiles/edit_cache.dir
+/home/joao/Um-Laboratorio-na-Palma-da-M-o/lab_na_mao/.utmp/RelWithDebInfo/6y52232z/arm64-v8a/CMakeFiles/rebuild_cache.dir
+/home/joao/Um-Laboratorio-na-Palma-da-M-o/lab_na_mao/.utmp/RelWithDebInfo/6y52232z/arm64-v8a/FramePacing/CMakeFiles/swappywrapper.dir
+/home/joao/Um-Laboratorio-na-Palma-da-M-o/lab_na_mao/.utmp/RelWithDebInfo/6y52232z/arm64-v8a/FramePacing/CMakeFiles/edit_cache.dir
+/home/joao/Um-Laboratorio-na-Palma-da-M-o/lab_na_mao/.utmp/RelWithDebInfo/6y52232z/arm64-v8a/FramePacing/CMakeFiles/rebuild_cache.dir

@@ -18,42 +18,52 @@ MonoBehaviour:
     m_Storage: []
   m_Images:
   - m_SerializedGuid:
-      m_GuidLow: 5125794527609413001
-      m_GuidHigh: 13448670953765158274
+      m_GuidLow: 5647509938968487004
+      m_GuidHigh: 5075544991257338241
     m_SerializedTextureGuid:
-      m_GuidLow: 7851025797506727393
-      m_GuidHigh: 10382460852783995065
-    m_Size: {x: 0.1, y: 0.06666667}
+      m_GuidLow: 15817200504491258971
+      m_GuidHigh: 13517737553937781819
+    m_Size: {x: 0.08, y: 0.08}
     m_SpecifySize: 1
-    m_Name: Bateria_
-    m_Texture: {fileID: 2800000, guid: c6d0fde1725d6cf4b9d8961023e91590, type: 3}
+    m_Name: Bateria
+    m_Texture: {fileID: 2800000, guid: 4354b45bfc0edb813b546b6dafa698bb, type: 3}
   - m_SerializedGuid:
-      m_GuidLow: 5724741689138002442
-      m_GuidHigh: 11704575118491097477
+      m_GuidLow: 5260480591343717949
+      m_GuidHigh: 7240300212543161734
     m_SerializedTextureGuid:
-      m_GuidLow: 6846508573184615033
-      m_GuidHigh: 13320240498832029210
-    m_Size: {x: 0.1, y: 0.06666667}
+      m_GuidLow: 13075612226776339579
+      m_GuidHigh: 12409134847547488475
+    m_Size: {x: 0.08, y: 0.08}
     m_SpecifySize: 1
-    m_Name: Lampada_
-    m_Texture: {fileID: 2800000, guid: e055e279af455f031ab6a7f72800dbb8, type: 3}
+    m_Name: Cabo
+    m_Texture: {fileID: 2800000, guid: edc2147be80ab575db38fdbd651a36ac, type: 3}
   - m_SerializedGuid:
-      m_GuidLow: 4980653096058004666
-      m_GuidHigh: 12204852131315757184
+      m_GuidLow: 5461555102236345171
+      m_GuidHigh: 5209836898519387023
     m_SerializedTextureGuid:
-      m_GuidLow: 16752943417071847690
-      m_GuidHigh: 1544560641819507067
-    m_Size: {x: 0.1, y: 0.06666667}
+      m_GuidLow: 5156762372138819360
+      m_GuidHigh: 16092660557745040523
+    m_Size: {x: 0.05973333, y: 0.08}
     m_SpecifySize: 1
-    m_Name: Resistor_
-    m_Texture: {fileID: 2800000, guid: e4c9490a6946e87e7b79b365b8616f15, type: 3}
+    m_Name: Lampada
+    m_Texture: {fileID: 2800000, guid: 466f5f20800e47908b2c55c3839d54df, type: 3}
   - m_SerializedGuid:
-      m_GuidLow: 5193668012546319521
-      m_GuidHigh: 15243763803690785448
+      m_GuidLow: 5102605956664294953
+      m_GuidHigh: 1936721019233138332
     m_SerializedTextureGuid:
-      m_GuidLow: 6565344943445265123
-      m_GuidHigh: 11711463566198288427
-    m_Size: {x: 0.1, y: 0.06666667}
+      m_GuidLow: 17918559450822885040
+      m_GuidHigh: 5083262578788230315
+    m_Size: {x: 0.08, y: 0.08}
     m_SpecifySize: 1
-    m_Name: Potenciometro_
-    m_Texture: {fileID: 2800000, guid: fdf64ae3ca705b1c2bb02d3f107a87a2, type: 3}
+    m_Name: Resistor
+    m_Texture: {fileID: 2800000, guid: 49043eb082e2f8abab64b51462608b46, type: 3}
+  - m_SerializedGuid:
+      m_GuidLow: 4950325110620847352
+      m_GuidHigh: 15051528500448787881
+    m_SerializedTextureGuid:
+      m_GuidLow: 8659467451532697964
+      m_GuidHigh: 8965021703018628955
+    m_Size: {x: 0.08, y: 0.08}
+    m_SpecifySize: 1
+    m_Name: Potentiometer
+    m_Texture: {fileID: 2800000, guid: 70a9e16c9bc4782c5bc7177cbd276a7c, type: 3}
